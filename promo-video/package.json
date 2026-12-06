@@ -1,0 +1,26 @@
+{
+  "name": "sparkers-health-promo-video",
+  "version": "1.0.0",
+  "private": true,
+  "description": "40-second Remotion product video for Sparkers Health",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts SparkersPromo out/sparkers-health-1080p.mp4",
+    "render:vertical": "remotion render src/index.ts SparkersPromoVertical out/sparkers-health-vertical.mp4"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.286",
+    "@remotion/google-fonts": "^4.0.286",
+    "@remotion/media-utils": "^4.0.286",
+    "@remotion/motion-blur": "^4.0.286",
+    "@remotion/renderer": "^4.0.286",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.286"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "playwright-core": "^1.50.0",
+    "typescript": "^5.7.3"
+  }
+}

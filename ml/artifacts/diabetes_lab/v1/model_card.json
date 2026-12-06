@@ -1,0 +1,283 @@
+{
+  "model_key": "diabetes_lab",
+  "version": "v1",
+  "disease": "diabetes",
+  "title": "Diabetes (Lab Values \u2014 Pima Indians)",
+  "model_type": "logistic_regression",
+  "calibration_method": "sigmoid",
+  "selection_metric": "pr_auc",
+  "dataset_name": "Pima Indians Diabetes Database (NIDDK / UCI)",
+  "dataset_url": "https://raw.githubusercontent.com/jbrownlee/Datasets/master/pima-indians-diabetes.data.csv",
+  "license": "Public / Original NIDDK data (Smith et al., 1988)",
+  "citation": "Smith, J.W., Everhart, J.E., Dickson, W.C., Knowler, W.C., & Johannes, R.S. (1988). Using the ADAP learning algorithm to forecast the onset of diabetes mellitus. Proc Annu Symp Comput Appl Med Care, 261-265.",
+  "n_rows": 768,
+  "positive_rate": 0.349,
+  "fields": [
+    {
+      "label": "Number of pregnancies",
+      "unit": "count",
+      "type": "number",
+      "required": false,
+      "allowed_min": 0,
+      "allowed_max": 20,
+      "normal_min": 0,
+      "normal_max": 10,
+      "hint": "0 or higher (0 if not applicable)",
+      "name": "pregnancies",
+      "is_numeric": true,
+      "training_median": 3.0,
+      "training_min": 0.0,
+      "training_max": 17.0
+    },
+    {
+      "label": "Blood sugar (2-hour OGTT glucose)",
+      "unit": "mg/dL",
+      "type": "number",
+      "required": true,
+      "allowed_min": 30,
+      "allowed_max": 600,
+      "normal_min": 70,
+      "normal_max": 139,
+      "hint": "Normal 2-hour OGTT: 70\u2013139 mg/dL (140\u2013199 prediabetes)",
+      "name": "glucose",
+      "is_numeric": true,
+      "training_median": 117.0,
+      "training_min": 44.0,
+      "training_max": 199.0
+    },
+    {
+      "label": "Diastolic blood pressure",
+      "unit": "mm Hg",
+      "type": "number",
+      "required": true,
+      "allowed_min": 25,
+      "allowed_max": 160,
+      "normal_min": 60,
+      "normal_max": 80,
+      "hint": "Normal diastolic: 60\u201380 mm Hg",
+      "name": "blood_pressure",
+      "is_numeric": true,
+      "training_median": 72.0,
+      "training_min": 24.0,
+      "training_max": 122.0
+    },
+    {
+      "label": "Triceps skinfold thickness",
+      "unit": "mm",
+      "type": "number",
+      "required": false,
+      "allowed_min": 5,
+      "allowed_max": 100,
+      "normal_min": 10,
+      "normal_max": 35,
+      "hint": "Typical adult triceps skinfold: 10\u201335 mm (optional)",
+      "todo": "TODO: Verify adult triceps skinfold reference interval by sex",
+      "name": "skin_thickness",
+      "is_numeric": true,
+      "training_median": 29.0,
+      "training_min": 7.0,
+      "training_max": 99.0
+    },
+    {
+      "label": "2-hour serum insulin",
+      "unit": "uIU/mL",
+      "type": "number",
+      "required": false,
+      "allowed_min": 1,
+      "allowed_max": 900,
+      "normal_min": 16,
+      "normal_max": 166,
+      "hint": "2-hour post-glucose insulin: 16\u2013166 uIU/mL (optional)",
+      "todo": "TODO: Verify 2-hour post-OGTT insulin reference interval with lab",
+      "name": "insulin",
+      "is_numeric": true,
+      "training_median": 125.0,
+      "training_min": 14.0,
+      "training_max": 846.0
+    },
+    {
+      "label": "Body mass index (BMI)",
+      "unit": "kg/m2",
+      "type": "number",
+      "required": true,
+      "allowed_min": 10,
+      "allowed_max": 80,
+      "normal_min": 18.5,
+      "normal_max": 24.9,
+      "hint": "Normal BMI: 18.5\u201324.9 kg/m2",
+      "name": "bmi",
+      "is_numeric": true,
+      "training_median": 32.3,
+      "training_min": 18.2,
+      "training_max": 67.1
+    },
+    {
+      "label": "Family diabetes pedigree score",
+      "unit": "score",
+      "type": "number",
+      "required": false,
+      "allowed_min": 0.05,
+      "allowed_max": 2.5,
+      "normal_min": 0.08,
+      "normal_max": 0.6,
+      "hint": "Pima hereditary risk score (0.08\u20132.42; optional)",
+      "todo": "TODO: Dataset-specific computed score; verify user-friendly explanation",
+      "name": "pedigree",
+      "is_numeric": true,
+      "training_median": 0.3725,
+      "training_min": 0.078,
+      "training_max": 2.42
+    },
+    {
+      "label": "Age",
+      "unit": "years",
+      "type": "number",
+      "required": true,
+      "allowed_min": 1,
+      "allowed_max": 110,
+      "normal_min": 21,
+      "normal_max": 81,
+      "hint": "Training data covers adults aged 21\u201381 years",
+      "name": "age",
+      "is_numeric": true,
+      "training_median": 29.0,
+      "training_min": 21.0,
+      "training_max": 81.0
+    }
+  ],
+  "thresholds": {
+    "low_cutoff": 0.165,
+    "high_cutoff": 0.5,
+    "threshold_fallback": false,
+    "high_strategy": "precision_0.70"
+  },
+  "cv_metrics": {
+    "roc_auc": {
+      "mean": 0.8349723145071982,
+      "std": 0.03546245282816517
+    },
+    "pr_auc": {
+      "mean": 0.7368020109955576,
+      "std": 0.0581509692159893
+    }
+  },
+  "cv_all_candidates": {
+    "logistic_regression": {
+      "roc_auc": {
+        "mean": 0.8349723145071982,
+        "std": 0.03546245282816517
+      },
+      "pr_auc": {
+        "mean": 0.7368020109955576,
+        "std": 0.0581509692159893
+      }
+    },
+    "lightgbm": {
+      "roc_auc": {
+        "mean": 0.8024197120708749,
+        "std": 0.03407379750948297
+      },
+      "pr_auc": {
+        "mean": 0.6848690645010734,
+        "std": 0.05509653903382239
+      }
+    }
+  },
+  "test_metrics": {
+    "roc_auc": 0.8176,
+    "pr_auc": 0.6864,
+    "brier": 0.1696,
+    "at_low_cutoff": {
+      "cutoff": 0.165,
+      "recall": 0.963,
+      "precision": 0.52
+    },
+    "at_high_cutoff": {
+      "cutoff": 0.5,
+      "recall": 0.5556,
+      "precision": 0.6122
+    },
+    "calibration_table": [
+      {
+        "bin": "0.0-0.2",
+        "count": 64,
+        "mean_predicted": 0.1034,
+        "fraction_positive": 0.0938
+      },
+      {
+        "bin": "0.2-0.4",
+        "count": 33,
+        "mean_predicted": 0.3006,
+        "fraction_positive": 0.4242
+      },
+      {
+        "bin": "0.4-0.6",
+        "count": 20,
+        "mean_predicted": 0.4983,
+        "fraction_positive": 0.45
+      },
+      {
+        "bin": "0.6-0.8",
+        "count": 20,
+        "mean_predicted": 0.7069,
+        "fraction_positive": 0.6
+      },
+      {
+        "bin": "0.8-1.0",
+        "count": 17,
+        "mean_predicted": 0.869,
+        "fraction_positive": 0.7647
+      }
+    ]
+  },
+  "subgroup_metrics": {
+    "sex": {
+      "note": "Dataset contains female subjects only."
+    },
+    "age_band": {
+      "<40": {
+        "n": 115,
+        "positives": 36,
+        "roc_auc": 0.8263,
+        "pr_auc": 0.6879,
+        "recall": 0.9444,
+        "precision": 0.5075,
+        "brier": 0.159
+      },
+      "40-59": {
+        "n": 33,
+        "positives": 17,
+        "roc_auc": 0.7794,
+        "pr_auc": 0.8071,
+        "recall": 1.0,
+        "precision": 0.6071,
+        "brier": 0.18
+      },
+      "60+": {
+        "n": 6,
+        "positives": 1,
+        "roc_auc": 0.6,
+        "pr_auc": 0.3333,
+        "recall": 1.0,
+        "precision": 0.2,
+        "brier": 0.3155
+      }
+    }
+  },
+  "population_restriction": {
+    "sex": "F",
+    "min_age": 21,
+    "note": "Trained only on women aged 21 and over (2-hr OGTT glucose)."
+  },
+  "known_limits": [
+    "All training records are Pima Indian women aged 21 and over; accuracy may be lower for men, younger individuals, or other populations.",
+    "Glucose values in the dataset are 2-hour oral glucose tolerance test (OGTT) plasma glucose, not fasting or random blood sugar.",
+    "Small sample size (768 rows) with many missing insulin and skinfold measurements."
+  ],
+  "gate_min_recall": 0.8,
+  "gate_passed": true,
+  "typical_auc_range": "0.80 - 0.86",
+  "artifact_size_kb": 5.26,
+  "model_sha256": "ff982d76c78d91e8221ee99da2999ce8476e2fb0577f819e8c1b807e4aa4db66",
+  "trained_at": "2026-12-02T13:42:04.553581+00:00"
+}

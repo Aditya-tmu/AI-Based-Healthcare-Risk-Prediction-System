@@ -1,0 +1,483 @@
+{
+  "model_key": "heart",
+  "version": "v1",
+  "disease": "heart",
+  "title": "Heart Disease (Cleveland Clinical)",
+  "model_type": "logistic_regression",
+  "calibration_method": "sigmoid",
+  "selection_metric": "roc_auc",
+  "dataset_name": "Heart Disease \u2014 Cleveland (UCI #45)",
+  "dataset_url": "https://archive.ics.uci.edu/dataset/45/heart+disease",
+  "license": "CC BY 4.0",
+  "citation": "Janosi, A., Steinbrunn, W., Pfisterer, M., & Detrano, R. (1988). Heart Disease Data Set. UCI Machine Learning Repository #45.",
+  "n_rows": 303,
+  "positive_rate": 0.4587,
+  "fields": [
+    {
+      "label": "Age",
+      "unit": "years",
+      "type": "number",
+      "required": true,
+      "allowed_min": 18,
+      "allowed_max": 110,
+      "normal_min": 18,
+      "normal_max": 85,
+      "hint": "Adult age in years",
+      "name": "age",
+      "is_numeric": true,
+      "training_median": 56.0,
+      "training_min": 29.0,
+      "training_max": 77.0
+    },
+    {
+      "label": "Biological sex",
+      "unit": "",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": 1,
+          "label": "Male"
+        },
+        {
+          "value": 0,
+          "label": "Female"
+        }
+      ],
+      "allowed_min": 0,
+      "allowed_max": 1,
+      "normal_min": 0,
+      "normal_max": 1,
+      "hint": "Male (1) or Female (0)",
+      "name": "sex",
+      "is_numeric": true,
+      "training_median": 1.0,
+      "training_min": 0.0,
+      "training_max": 1.0
+    },
+    {
+      "label": "Chest pain type",
+      "unit": "",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": 1,
+          "label": "1 \u2014 Typical angina"
+        },
+        {
+          "value": 2,
+          "label": "2 \u2014 Atypical angina"
+        },
+        {
+          "value": 3,
+          "label": "3 \u2014 Non-anginal pain"
+        },
+        {
+          "value": 4,
+          "label": "4 \u2014 Asymptomatic"
+        }
+      ],
+      "allowed_min": 1,
+      "allowed_max": 4,
+      "normal_min": 3,
+      "normal_max": 4,
+      "hint": "Chest pain classification",
+      "name": "cp",
+      "is_numeric": true,
+      "training_median": 3.0,
+      "training_min": 1.0,
+      "training_max": 4.0
+    },
+    {
+      "label": "Resting systolic blood pressure",
+      "unit": "mm Hg",
+      "type": "number",
+      "required": true,
+      "allowed_min": 70,
+      "allowed_max": 250,
+      "normal_min": 90,
+      "normal_max": 120,
+      "hint": "Normal systolic BP: 90\u2013120 mm Hg",
+      "name": "trestbps",
+      "is_numeric": true,
+      "training_median": 130.0,
+      "training_min": 94.0,
+      "training_max": 200.0
+    },
+    {
+      "label": "Total serum cholesterol",
+      "unit": "mg/dL",
+      "type": "number",
+      "required": true,
+      "allowed_min": 80,
+      "allowed_max": 650,
+      "normal_min": 125,
+      "normal_max": 200,
+      "hint": "Desirable total cholesterol: under 200 mg/dL",
+      "name": "chol",
+      "is_numeric": true,
+      "training_median": 241.0,
+      "training_min": 126.0,
+      "training_max": 564.0
+    },
+    {
+      "label": "Fasting blood sugar > 120 mg/dL",
+      "unit": "",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": 0,
+          "label": "No (<= 120 mg/dL)"
+        },
+        {
+          "value": 1,
+          "label": "Yes (> 120 mg/dL)"
+        }
+      ],
+      "allowed_min": 0,
+      "allowed_max": 1,
+      "normal_min": 0,
+      "normal_max": 0,
+      "hint": "Normal fasting blood sugar is under 100 mg/dL",
+      "name": "fbs",
+      "is_numeric": true,
+      "training_median": 0.0,
+      "training_min": 0.0,
+      "training_max": 1.0
+    },
+    {
+      "label": "Resting ECG result",
+      "unit": "",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": 0,
+          "label": "0 \u2014 Normal"
+        },
+        {
+          "value": 1,
+          "label": "1 \u2014 ST-T wave abnormality"
+        },
+        {
+          "value": 2,
+          "label": "2 \u2014 Left ventricular hypertrophy"
+        }
+      ],
+      "allowed_min": 0,
+      "allowed_max": 2,
+      "normal_min": 0,
+      "normal_max": 0,
+      "hint": "Resting electrocardiogram finding",
+      "name": "restecg",
+      "is_numeric": true,
+      "training_median": 1.0,
+      "training_min": 0.0,
+      "training_max": 2.0
+    },
+    {
+      "label": "Maximum heart rate achieved",
+      "unit": "bpm",
+      "type": "number",
+      "required": true,
+      "allowed_min": 50,
+      "allowed_max": 230,
+      "normal_min": 100,
+      "normal_max": 190,
+      "hint": "Peak heart rate during stress test",
+      "name": "thalach",
+      "is_numeric": true,
+      "training_median": 153.0,
+      "training_min": 71.0,
+      "training_max": 202.0
+    },
+    {
+      "label": "Exercise-induced chest pain (angina)",
+      "unit": "",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": 0,
+          "label": "No"
+        },
+        {
+          "value": 1,
+          "label": "Yes"
+        }
+      ],
+      "allowed_min": 0,
+      "allowed_max": 1,
+      "normal_min": 0,
+      "normal_max": 0,
+      "hint": "Chest pain triggered by exercise",
+      "name": "exang",
+      "is_numeric": true,
+      "training_median": 0.0,
+      "training_min": 0.0,
+      "training_max": 1.0
+    },
+    {
+      "label": "ST depression induced by exercise",
+      "unit": "mm",
+      "type": "number",
+      "required": false,
+      "allowed_min": 0,
+      "allowed_max": 8,
+      "normal_min": 0,
+      "normal_max": 1.0,
+      "hint": "From stress ECG (optional if unavailable)",
+      "name": "oldpeak",
+      "is_numeric": true,
+      "training_median": 0.8,
+      "training_min": 0.0,
+      "training_max": 6.2
+    },
+    {
+      "label": "Peak exercise ST segment slope",
+      "unit": "",
+      "type": "select",
+      "required": false,
+      "options": [
+        {
+          "value": 1,
+          "label": "1 \u2014 Upsloping"
+        },
+        {
+          "value": 2,
+          "label": "2 \u2014 Flat"
+        },
+        {
+          "value": 3,
+          "label": "3 \u2014 Downsloping"
+        }
+      ],
+      "allowed_min": 1,
+      "allowed_max": 3,
+      "normal_min": 1,
+      "normal_max": 1,
+      "hint": "From stress ECG (optional if unavailable)",
+      "name": "slope",
+      "is_numeric": true,
+      "training_median": 2.0,
+      "training_min": 1.0,
+      "training_max": 3.0
+    },
+    {
+      "label": "Major vessels coloured by fluoroscopy",
+      "unit": "vessels",
+      "type": "select",
+      "required": false,
+      "options": [
+        {
+          "value": 0,
+          "label": "0"
+        },
+        {
+          "value": 1,
+          "label": "1"
+        },
+        {
+          "value": 2,
+          "label": "2"
+        },
+        {
+          "value": 3,
+          "label": "3"
+        }
+      ],
+      "allowed_min": 0,
+      "allowed_max": 3,
+      "normal_min": 0,
+      "normal_max": 0,
+      "hint": "From angiography/fluoroscopy report (optional)",
+      "name": "ca",
+      "is_numeric": true,
+      "training_median": 0.0,
+      "training_min": 0.0,
+      "training_max": 3.0
+    },
+    {
+      "label": "Thallium stress test result",
+      "unit": "",
+      "type": "select",
+      "required": false,
+      "options": [
+        {
+          "value": 3,
+          "label": "3 \u2014 Normal"
+        },
+        {
+          "value": 6,
+          "label": "6 \u2014 Fixed defect"
+        },
+        {
+          "value": 7,
+          "label": "7 \u2014 Reversible defect"
+        }
+      ],
+      "allowed_min": 3,
+      "allowed_max": 7,
+      "normal_min": 3,
+      "normal_max": 3,
+      "hint": "From nuclear stress imaging (optional)",
+      "name": "thal",
+      "is_numeric": true,
+      "training_median": 3.0,
+      "training_min": 3.0,
+      "training_max": 7.0
+    }
+  ],
+  "thresholds": {
+    "low_cutoff": 0.21,
+    "high_cutoff": 0.5,
+    "threshold_fallback": false,
+    "high_strategy": "precision_0.70"
+  },
+  "cv_metrics": {
+    "roc_auc": {
+      "mean": 0.8837653757943613,
+      "std": 0.04558217353621383
+    },
+    "pr_auc": {
+      "mean": 0.8803732091727545,
+      "std": 0.04948465013028557
+    }
+  },
+  "cv_all_candidates": {
+    "logistic_regression": {
+      "roc_auc": {
+        "mean": 0.8837653757943613,
+        "std": 0.04558217353621383
+      },
+      "pr_auc": {
+        "mean": 0.8803732091727545,
+        "std": 0.04948465013028557
+      }
+    },
+    "lightgbm": {
+      "roc_auc": {
+        "mean": 0.8501137348963436,
+        "std": 0.04376405088481817
+      },
+      "pr_auc": {
+        "mean": 0.8492235109271491,
+        "std": 0.04767689772088109
+      }
+    }
+  },
+  "test_metrics": {
+    "roc_auc": 0.9361,
+    "pr_auc": 0.9089,
+    "brier": 0.1211,
+    "at_low_cutoff": {
+      "cutoff": 0.21,
+      "recall": 1.0,
+      "precision": 0.5833
+    },
+    "at_high_cutoff": {
+      "cutoff": 0.5,
+      "recall": 0.9286,
+      "precision": 0.7222
+    },
+    "calibration_table": [
+      {
+        "bin": "0.0-0.2",
+        "count": 13,
+        "mean_predicted": 0.1093,
+        "fraction_positive": 0.0
+      },
+      {
+        "bin": "0.2-0.4",
+        "count": 12,
+        "mean_predicted": 0.3162,
+        "fraction_positive": 0.1667
+      },
+      {
+        "bin": "0.4-0.6",
+        "count": 5,
+        "mean_predicted": 0.5597,
+        "fraction_positive": 0.2
+      },
+      {
+        "bin": "0.6-0.8",
+        "count": 12,
+        "mean_predicted": 0.7036,
+        "fraction_positive": 0.5833
+      },
+      {
+        "bin": "0.8-1.0",
+        "count": 19,
+        "mean_predicted": 0.9043,
+        "fraction_positive": 0.9474
+      }
+    ]
+  },
+  "subgroup_metrics": {
+    "sex": {
+      "female": {
+        "n": 20,
+        "positives": 7,
+        "roc_auc": 0.967,
+        "pr_auc": 0.9379,
+        "recall": 1.0,
+        "precision": 0.7,
+        "brier": 0.0808
+      },
+      "male": {
+        "n": 41,
+        "positives": 21,
+        "roc_auc": 0.9262,
+        "pr_auc": 0.9148,
+        "recall": 1.0,
+        "precision": 0.5526,
+        "brier": 0.1407
+      }
+    },
+    "age_band": {
+      "<40": {
+        "n": 5,
+        "positives": 1,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "recall": 1.0,
+        "precision": 0.3333,
+        "brier": 0.1021
+      },
+      "40-59": {
+        "n": 38,
+        "positives": 16,
+        "roc_auc": 0.9545,
+        "pr_auc": 0.9505,
+        "recall": 1.0,
+        "precision": 0.5333,
+        "brier": 0.1177
+      },
+      "60+": {
+        "n": 18,
+        "positives": 11,
+        "roc_auc": 0.8571,
+        "pr_auc": 0.8713,
+        "recall": 1.0,
+        "precision": 0.7333,
+        "brier": 0.1336
+      }
+    }
+  },
+  "population_restriction": {
+    "min_age": 18,
+    "note": "Trained on Cleveland Clinic diagnostic referrals."
+  },
+  "known_limits": [
+    "Very small dataset (303 rows) from a single clinical cohort, causing wider cross-validation variance.",
+    "Several inputs (ST depression, slope, fluoroscopy vessels, thalassemia scan) come from stress ECG or imaging, not routine blood panels."
+  ],
+  "gate_min_recall": 0.8,
+  "gate_passed": true,
+  "typical_auc_range": "0.85 - 0.93",
+  "artifact_size_kb": 5.58,
+  "model_sha256": "44a39f239a6dec5d13c687860fd2ace1ed7eec45b1cf73610879cb2dbeb1946b",
+  "trained_at": "2026-12-02T13:44:52.401061+00:00"
+}

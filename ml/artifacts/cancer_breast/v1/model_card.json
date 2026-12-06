@@ -1,0 +1,287 @@
+{
+  "model_key": "cancer_breast",
+  "version": "v1",
+  "disease": "cancer",
+  "title": "Breast Tumour Classification (FNA Cytology)",
+  "model_type": "logistic_regression",
+  "calibration_method": "sigmoid",
+  "selection_metric": "roc_auc",
+  "dataset_name": "Breast Cancer Wisconsin Diagnostic (UCI #17)",
+  "dataset_url": "https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic",
+  "license": "CC BY 4.0",
+  "citation": "Street, W.N., Wolberg, W.H., & Mangasarian, O.L. (1995). Nuclear feature extraction for breast tumor diagnosis. UCI Machine Learning Repository #17.",
+  "n_rows": 569,
+  "positive_rate": 0.3726,
+  "fields": [
+    {
+      "label": "Cell nucleus mean radius",
+      "unit": "um",
+      "type": "number",
+      "required": true,
+      "allowed_min": 4,
+      "allowed_max": 40,
+      "normal_min": 6.9,
+      "normal_max": 15.0,
+      "hint": "From FNA cytology image analysis (benign median ~12.2)",
+      "todo": "TODO: Cytology image feature from Wisconsin FNA dataset; verify clinical reporting units",
+      "name": "radius1",
+      "is_numeric": true,
+      "training_median": 13.37,
+      "training_min": 6.981,
+      "training_max": 28.11
+    },
+    {
+      "label": "Cell nucleus mean texture",
+      "unit": "std gray",
+      "type": "number",
+      "required": true,
+      "allowed_min": 5,
+      "allowed_max": 50,
+      "normal_min": 9.7,
+      "normal_max": 21.0,
+      "hint": "Standard deviation of gray-scale values (FNA cytology)",
+      "todo": "TODO: Cytology image feature; verify range",
+      "name": "texture1",
+      "is_numeric": true,
+      "training_median": 18.84,
+      "training_min": 9.71,
+      "training_max": 39.28
+    },
+    {
+      "label": "Cell nucleus mean perimeter",
+      "unit": "um",
+      "type": "number",
+      "required": true,
+      "allowed_min": 30,
+      "allowed_max": 250,
+      "normal_min": 43,
+      "normal_max": 98,
+      "hint": "Mean cell nucleus perimeter from FNA report",
+      "todo": "TODO: Cytology image feature; verify range",
+      "name": "perimeter1",
+      "is_numeric": true,
+      "training_median": 86.24,
+      "training_min": 43.79,
+      "training_max": 188.5
+    },
+    {
+      "label": "Cell nucleus mean area",
+      "unit": "um2",
+      "type": "number",
+      "required": true,
+      "allowed_min": 100,
+      "allowed_max": 3000,
+      "normal_min": 143,
+      "normal_max": 700,
+      "hint": "Mean cell nucleus area from FNA report",
+      "todo": "TODO: Cytology image feature; verify range",
+      "name": "area1",
+      "is_numeric": true,
+      "training_median": 551.1,
+      "training_min": 143.5,
+      "training_max": 2501.0
+    },
+    {
+      "label": "Cell nucleus mean smoothness",
+      "unit": "ratio",
+      "type": "number",
+      "required": true,
+      "allowed_min": 0.03,
+      "allowed_max": 0.25,
+      "normal_min": 0.05,
+      "normal_max": 0.11,
+      "hint": "Local variation in radius lengths (FNA report)",
+      "todo": "TODO: Cytology image feature; verify range",
+      "name": "smoothness1",
+      "is_numeric": true,
+      "training_median": 0.0959,
+      "training_min": 0.0526,
+      "training_max": 0.1634
+    },
+    {
+      "label": "Cell nucleus mean compactness",
+      "unit": "ratio",
+      "type": "number",
+      "required": true,
+      "allowed_min": 0.01,
+      "allowed_max": 0.5,
+      "normal_min": 0.02,
+      "normal_max": 0.12,
+      "hint": "Perimeter^2 / area - 1.0 (FNA report)",
+      "todo": "TODO: Cytology image feature; verify range",
+      "name": "compactness1",
+      "is_numeric": true,
+      "training_median": 0.0926,
+      "training_min": 0.0194,
+      "training_max": 0.3454
+    },
+    {
+      "label": "Cell nucleus mean concavity",
+      "unit": "ratio",
+      "type": "number",
+      "required": true,
+      "allowed_min": 0.0,
+      "allowed_max": 0.6,
+      "normal_min": 0.0,
+      "normal_max": 0.08,
+      "hint": "Severity of concave portions of contour (FNA report)",
+      "todo": "TODO: Cytology image feature; verify range",
+      "name": "concavity1",
+      "is_numeric": true,
+      "training_median": 0.0615,
+      "training_min": 0.0,
+      "training_max": 0.4268
+    },
+    {
+      "label": "Cell nucleus mean concave points",
+      "unit": "ratio",
+      "type": "number",
+      "required": true,
+      "allowed_min": 0.0,
+      "allowed_max": 0.3,
+      "normal_min": 0.0,
+      "normal_max": 0.04,
+      "hint": "Number of concave contour portions (FNA report)",
+      "todo": "TODO: Cytology image feature; verify range",
+      "name": "concave_points1",
+      "is_numeric": true,
+      "training_median": 0.0335,
+      "training_min": 0.0,
+      "training_max": 0.2012
+    },
+    {
+      "label": "Cell nucleus mean symmetry",
+      "unit": "ratio",
+      "type": "number",
+      "required": true,
+      "allowed_min": 0.08,
+      "allowed_max": 0.4,
+      "normal_min": 0.11,
+      "normal_max": 0.21,
+      "hint": "Cell nucleus symmetry (FNA report)",
+      "todo": "TODO: Cytology image feature; verify range",
+      "name": "symmetry1",
+      "is_numeric": true,
+      "training_median": 0.1792,
+      "training_min": 0.106,
+      "training_max": 0.304
+    },
+    {
+      "label": "Cell nucleus mean fractal dimension",
+      "unit": "ratio",
+      "type": "number",
+      "required": true,
+      "allowed_min": 0.04,
+      "allowed_max": 0.15,
+      "normal_min": 0.05,
+      "normal_max": 0.075,
+      "hint": "Coastline approximation - 1 (FNA report)",
+      "todo": "TODO: Cytology image feature; verify range",
+      "name": "fractal_dimension1",
+      "is_numeric": true,
+      "training_median": 0.0615,
+      "training_min": 0.05,
+      "training_max": 0.0974
+    }
+  ],
+  "thresholds": {
+    "low_cutoff": 0.28,
+    "high_cutoff": 0.5,
+    "threshold_fallback": false,
+    "high_strategy": "precision_0.70"
+  },
+  "cv_metrics": {
+    "roc_auc": {
+      "mean": 0.9851049191606467,
+      "std": 0.007191599589174549
+    },
+    "pr_auc": {
+      "mean": 0.9803101166723024,
+      "std": 0.007999097226405044
+    }
+  },
+  "cv_all_candidates": {
+    "logistic_regression": {
+      "roc_auc": {
+        "mean": 0.9851049191606467,
+        "std": 0.007191599589174549
+      },
+      "pr_auc": {
+        "mean": 0.9803101166723024,
+        "std": 0.007999097226405044
+      }
+    },
+    "lightgbm": {
+      "roc_auc": {
+        "mean": 0.9864465084279327,
+        "std": 0.007565906472411907
+      },
+      "pr_auc": {
+        "mean": 0.9827367713745889,
+        "std": 0.008903924545120744
+      }
+    }
+  },
+  "test_metrics": {
+    "roc_auc": 0.9845,
+    "pr_auc": 0.9767,
+    "brier": 0.0505,
+    "at_low_cutoff": {
+      "cutoff": 0.28,
+      "recall": 0.9524,
+      "precision": 0.8163
+    },
+    "at_high_cutoff": {
+      "cutoff": 0.5,
+      "recall": 0.9048,
+      "precision": 0.9268
+    },
+    "calibration_table": [
+      {
+        "bin": "0.0-0.2",
+        "count": 63,
+        "mean_predicted": 0.0454,
+        "fraction_positive": 0.0317
+      },
+      {
+        "bin": "0.2-0.4",
+        "count": 5,
+        "mean_predicted": 0.2897,
+        "fraction_positive": 0.0
+      },
+      {
+        "bin": "0.4-0.6",
+        "count": 9,
+        "mean_predicted": 0.4925,
+        "fraction_positive": 0.5556
+      },
+      {
+        "bin": "0.6-0.8",
+        "count": 6,
+        "mean_predicted": 0.6947,
+        "fraction_positive": 0.6667
+      },
+      {
+        "bin": "0.8-1.0",
+        "count": 31,
+        "mean_predicted": 0.9505,
+        "fraction_positive": 1.0
+      }
+    ]
+  },
+  "subgroup_metrics": {},
+  "population_restriction": {
+    "sex": "F",
+    "note": "Applies strictly to FNA cytology measurements of breast mass samples."
+  },
+  "known_limits": [
+    "Requires fine-needle aspirate (FNA) cell-nucleus measurements from a digital pathology report \u2014 NOT routine blood test values.",
+    "Does not screen for cancer in general; always requires confirmation by a qualified pathologist."
+  ],
+  "gate_min_recall": 0.95,
+  "gate_passed": true,
+  "typical_auc_range": "0.97 - 0.995",
+  "artifact_size_kb": 5.2,
+  "model_sha256": "55b1b4b08201001c603fa750d6685a2efb61ff7a8e46f590c919c2c8f120e909",
+  "trained_at": "2026-12-02T13:45:11.577476+00:00"
+}

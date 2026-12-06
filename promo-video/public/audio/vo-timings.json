@@ -1,0 +1,58 @@
+[
+  {
+    "id": "01_hook",
+    "start": 0.25,
+    "end": 3.63,
+    "duration": 3.38,
+    "text": "Sparkers Health. Your lab report, read carefully."
+  },
+  {
+    "id": "02_problem",
+    "start": 4.2,
+    "end": 8.66,
+    "duration": 4.46,
+    "text": "Most lab sheets hand you raw numbers, with no clue which values matter."
+  },
+  {
+    "id": "03_solution",
+    "start": 9.2,
+    "end": 13.55,
+    "duration": 4.35,
+    "text": "Sparkers turns any report into a calibrated screening estimate across five conditions."
+  },
+  {
+    "id": "04_feat1",
+    "start": 14.2,
+    "end": 19.52,
+    "duration": 5.32,
+    "text": "Upload a PDF or photo. Verify every extracted value beside its original report line."
+  },
+  {
+    "id": "05_feat2",
+    "start": 20.2,
+    "end": 25.52,
+    "duration": 5.32,
+    "text": "See your risk scale, top contributing factors, and test changes live with What-If sliders."
+  },
+  {
+    "id": "06_feat3",
+    "start": 26.2,
+    "end": 31.29,
+    "duration": 5.09,
+    "text": "Track trends over time, switch to Hindi anytime, and export or erase data."
+  },
+  {
+    "id": "07_arch",
+    "start": 32.15,
+    "end": 35.72,
+    "duration": 3.57,
+    "text": "React talks to FastAPI and local models, backed by Supabase."
+  },
+  {
+    "id": "08_close",
+    "start": 36.2,
+    "end": 39.69,
+    "duration": 3.49,
+    "text": "Sparkers Health. Screening support, built by Aditya and Akshat."
+  }
+]

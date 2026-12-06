@@ -1,0 +1,17 @@
+# requirements.txt - runtime only
+fastapi
+uvicorn
+python-multipart
+pydantic
+numpy
+pandas
+scikit-learn
+lightgbm
+joblib
+pdfplumber
+pytesseract
+pillow
+supabase
+PyJWT[crypto]
+python-dotenv
+apscheduler

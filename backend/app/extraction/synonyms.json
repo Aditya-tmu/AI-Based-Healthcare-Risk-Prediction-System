@@ -1,0 +1,236 @@
+{
+  "diabetes_lab": {
+    "glucose": [
+      "2-hour ogtt glucose",
+      "ogtt glucose",
+      "2hr glucose",
+      "postprandial glucose",
+      "ppbs",
+      "fasting blood sugar",
+      "fasting glucose",
+      "fbs",
+      "glucose fasting",
+      "random blood sugar",
+      "rbs",
+      "blood glucose",
+      "plasma glucose",
+      "serum glucose",
+      "glucose"
+    ],
+    "blood_pressure": [
+      "diastolic blood pressure",
+      "diastolic bp",
+      "dbp",
+      "blood pressure diastolic",
+      "blood pressure"
+    ],
+    "bmi": [
+      "body mass index",
+      "bmi"
+    ],
+    "insulin": [
+      "serum insulin",
+      "2-hour insulin",
+      "fasting insulin",
+      "insulin"
+    ],
+    "skin_thickness": [
+      "triceps skinfold",
+      "skinfold thickness",
+      "skin thickness"
+    ],
+    "age": [
+      "patient age",
+      "age"
+    ],
+    "pregnancies": [
+      "pregnancies",
+      "gravida",
+      "number of pregnancies"
+    ]
+  },
+  "heart": {
+    "age": ["patient age", "age"],
+    "trestbps": [
+      "resting systolic bp",
+      "systolic blood pressure",
+      "systolic bp",
+      "resting blood pressure",
+      "resting bp",
+      "sbp",
+      "bp systolic"
+    ],
+    "chol": [
+      "total serum cholesterol",
+      "total cholesterol",
+      "serum cholesterol",
+      "cholesterol total",
+      "cholesterol"
+    ],
+    "thalach": [
+      "maximum heart rate",
+      "max heart rate",
+      "peak heart rate",
+      "thalach",
+      "heart rate"
+    ],
+    "oldpeak": [
+      "st depression",
+      "oldpeak",
+      "exercise st depression"
+    ]
+  },
+  "kidney": {
+    "age": ["patient age", "age"],
+    "bp": [
+      "diastolic blood pressure",
+      "diastolic bp",
+      "dbp",
+      "blood pressure"
+    ],
+    "sg": [
+      "urine specific gravity",
+      "specific gravity",
+      "sp. gravity",
+      "sp gravity",
+      "sg"
+    ],
+    "al": [
+      "urine albumin",
+      "albumin urine",
+      "urine protein"
+    ],
+    "su": [
+      "urine sugar",
+      "urine glucose"
+    ],
+    "bgr": [
+      "random blood glucose",
+      "blood glucose random",
+      "random blood sugar",
+      "rbs",
+      "blood glucose",
+      "glucose"
+    ],
+    "bu": [
+      "blood urea",
+      "serum urea",
+      "urea",
+      "bun"
+    ],
+    "sc": [
+      "serum creatinine",
+      "s. creatinine",
+      "s creatinine",
+      "creatinine serum",
+      "creatinine"
+    ],
+    "sod": [
+      "serum sodium",
+      "sodium",
+      "na+",
+      "na"
+    ],
+    "pot": [
+      "serum potassium",
+      "potassium",
+      "k+"
+    ],
+    "hemo": [
+      "hemoglobin",
+      "haemoglobin",
+      "hb",
+      "hgb"
+    ],
+    "pcv": [
+      "packed cell volume",
+      "hematocrit",
+      "haematocrit",
+      "pcv",
+      "hct"
+    ],
+    "wbcc": [
+      "white blood cell count",
+      "total leukocyte count",
+      "total wbc count",
+      "wbc count",
+      "tlc",
+      "wbc"
+    ],
+    "rbcc": [
+      "red blood cell count",
+      "total rbc count",
+      "rbc count",
+      "erythrocyte count",
+      "rbc"
+    ]
+  },
+  "liver": {
+    "Age": ["patient age", "age"],
+    "TB": [
+      "total bilirubin",
+      "bilirubin total",
+      "serum bilirubin total",
+      "t. bilirubin",
+      "t bilirubin"
+    ],
+    "DB": [
+      "direct bilirubin",
+      "conjugated bilirubin",
+      "bilirubin direct",
+      "d. bilirubin",
+      "d bilirubin"
+    ],
+    "Alkphos": [
+      "alkaline phosphatase",
+      "alk. phosphatase",
+      "alk phos",
+      "alp"
+    ],
+    "Sgpt": [
+      "sgpt (alt)",
+      "sgpt / alt",
+      "sgpt",
+      "alanine aminotransferase",
+      "alanine transaminase",
+      "alt"
+    ],
+    "Sgot": [
+      "sgot (ast)",
+      "sgot / ast",
+      "sgot",
+      "aspartate aminotransferase",
+      "aspartate transaminase",
+      "ast"
+    ],
+    "TP": [
+      "total serum protein",
+      "total protein",
+      "serum protein total",
+      "protein total"
+    ],
+    "ALB": [
+      "serum albumin",
+      "albumin",
+      "alb"
+    ],
+    "A/G Ratio": [
+      "a/g ratio",
+      "albumin/globulin ratio",
+      "albumin to globulin ratio",
+      "a:g ratio"
+    ]
+  },
+  "cancer_breast": {
+    "radius1": ["mean radius", "radius mean", "radius1"],
+    "texture1": ["mean texture", "texture mean", "texture1"],
+    "perimeter1": ["mean perimeter", "perimeter mean", "perimeter1"],
+    "area1": ["mean area", "area mean", "area1"],
+    "smoothness1": ["mean smoothness", "smoothness mean", "smoothness1"],
+    "compactness1": ["mean compactness", "compactness mean", "compactness1"],
+    "concavity1": ["mean concavity", "concavity mean", "concavity1"],
+    "concave_points1": ["mean concave points", "concave points mean", "concave_points1"],
+    "symmetry1": ["mean symmetry", "symmetry mean", "symmetry1"],
+    "fractal_dimension1": ["mean fractal dimension", "fractal dimension mean", "fractal_dimension1"]
+  }
+}

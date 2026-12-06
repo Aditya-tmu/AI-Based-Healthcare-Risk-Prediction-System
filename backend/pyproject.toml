@@ -1,0 +1,10 @@
+[project]
+name = "sparkers-health-backend"
+version = "0.1.0"
+description = "Sparkers Health — AI-Based Healthcare Risk Prediction System (screening support, not a diagnosis)"
+readme = "../README.md"
+requires-python = ">=3.11"
+authors = [
+  { name = "Aditya Kumar" },
+  { name = "Akshat Saxena" },
+]

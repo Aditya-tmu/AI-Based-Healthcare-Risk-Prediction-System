@@ -1,0 +1,5 @@
+# requirements-train.txt - training only (not needed to run the app)
+-r requirements.txt
+ucimlrepo
+matplotlib
+# shap is optional and used only in a notebook for visual checks

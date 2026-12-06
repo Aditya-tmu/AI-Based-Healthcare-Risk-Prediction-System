@@ -1,0 +1,641 @@
+{
+  "model_key": "kidney",
+  "version": "v1",
+  "disease": "kidney",
+  "title": "Chronic Kidney Disease",
+  "model_type": "logistic_regression",
+  "calibration_method": "sigmoid",
+  "selection_metric": "roc_auc",
+  "dataset_name": "Chronic Kidney Disease (UCI #336)",
+  "dataset_url": "https://archive.ics.uci.edu/dataset/336/chronic+kidney+disease",
+  "license": "CC BY 4.0",
+  "citation": "Soundarapandian, P., & Rubini, L.J. (2015). Chronic Kidney Disease Data Set. UCI Machine Learning Repository #336.",
+  "n_rows": 400,
+  "positive_rate": 0.625,
+  "fields": [
+    {
+      "label": "Age",
+      "unit": "years",
+      "type": "number",
+      "required": true,
+      "allowed_min": 1,
+      "allowed_max": 110,
+      "normal_min": 18,
+      "normal_max": 85,
+      "hint": "Age in years",
+      "name": "age",
+      "is_numeric": true,
+      "training_median": 55.0,
+      "training_min": 2.0,
+      "training_max": 90.0
+    },
+    {
+      "label": "Diastolic blood pressure",
+      "unit": "mm Hg",
+      "type": "number",
+      "required": true,
+      "allowed_min": 30,
+      "allowed_max": 200,
+      "normal_min": 60,
+      "normal_max": 80,
+      "hint": "Normal diastolic: 60\u201380 mm Hg",
+      "name": "bp",
+      "is_numeric": true,
+      "training_median": 80.0,
+      "training_min": 50.0,
+      "training_max": 180.0
+    },
+    {
+      "label": "Urine specific gravity",
+      "unit": "",
+      "type": "number",
+      "required": true,
+      "allowed_min": 1.0,
+      "allowed_max": 1.04,
+      "normal_min": 1.005,
+      "normal_max": 1.03,
+      "hint": "Normal urine specific gravity: 1.005\u20131.030",
+      "name": "sg",
+      "is_numeric": true,
+      "training_median": 1.02,
+      "training_min": 1.005,
+      "training_max": 1.025
+    },
+    {
+      "label": "Urine albumin grade",
+      "unit": "grade 0\u20135",
+      "type": "number",
+      "required": true,
+      "allowed_min": 0,
+      "allowed_max": 5,
+      "normal_min": 0,
+      "normal_max": 0,
+      "hint": "Normal urine albumin: 0 (negative)",
+      "name": "al",
+      "is_numeric": true,
+      "training_median": 0.0,
+      "training_min": 0.0,
+      "training_max": 5.0
+    },
+    {
+      "label": "Urine sugar grade",
+      "unit": "grade 0\u20135",
+      "type": "number",
+      "required": false,
+      "allowed_min": 0,
+      "allowed_max": 5,
+      "normal_min": 0,
+      "normal_max": 0,
+      "hint": "Normal urine sugar: 0 (negative)",
+      "name": "su",
+      "is_numeric": true,
+      "training_median": 0.0,
+      "training_min": 0.0,
+      "training_max": 5.0
+    },
+    {
+      "label": "Urine red blood cells",
+      "unit": "",
+      "type": "select",
+      "required": false,
+      "options": [
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "abnormal",
+          "label": "Abnormal"
+        }
+      ],
+      "normal_values": [
+        "normal"
+      ],
+      "hint": "Urine microscopy RBC",
+      "name": "rbc",
+      "is_numeric": false,
+      "training_median": "normal"
+    },
+    {
+      "label": "Urine pus cells",
+      "unit": "",
+      "type": "select",
+      "required": false,
+      "options": [
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "abnormal",
+          "label": "Abnormal"
+        }
+      ],
+      "normal_values": [
+        "normal"
+      ],
+      "hint": "Urine microscopy pus cells",
+      "name": "pc",
+      "is_numeric": false,
+      "training_median": "normal"
+    },
+    {
+      "label": "Urine pus cell clumps",
+      "unit": "",
+      "type": "select",
+      "required": false,
+      "options": [
+        {
+          "value": "notpresent",
+          "label": "Not present"
+        },
+        {
+          "value": "present",
+          "label": "Present"
+        }
+      ],
+      "normal_values": [
+        "notpresent"
+      ],
+      "hint": "Urine microscopy clumps",
+      "name": "pcc",
+      "is_numeric": false,
+      "training_median": "notpresent"
+    },
+    {
+      "label": "Urine bacteria",
+      "unit": "",
+      "type": "select",
+      "required": false,
+      "options": [
+        {
+          "value": "notpresent",
+          "label": "Not present"
+        },
+        {
+          "value": "present",
+          "label": "Present"
+        }
+      ],
+      "normal_values": [
+        "notpresent"
+      ],
+      "hint": "Urine bacteria finding",
+      "name": "ba",
+      "is_numeric": false,
+      "training_median": "notpresent"
+    },
+    {
+      "label": "Random blood glucose",
+      "unit": "mg/dL",
+      "type": "number",
+      "required": true,
+      "allowed_min": 30,
+      "allowed_max": 600,
+      "normal_min": 70,
+      "normal_max": 140,
+      "hint": "Normal random glucose: 70\u2013140 mg/dL",
+      "name": "bgr",
+      "is_numeric": true,
+      "training_median": 121.0,
+      "training_min": 22.0,
+      "training_max": 490.0
+    },
+    {
+      "label": "Blood urea",
+      "unit": "mg/dL",
+      "type": "number",
+      "required": true,
+      "allowed_min": 1,
+      "allowed_max": 450,
+      "normal_min": 15,
+      "normal_max": 45,
+      "hint": "Normal blood urea: 15\u201345 mg/dL",
+      "todo": "TODO: Confirm blood urea vs BUN convention on Indian lab reports",
+      "name": "bu",
+      "is_numeric": true,
+      "training_median": 42.0,
+      "training_min": 1.5,
+      "training_max": 391.0
+    },
+    {
+      "label": "Serum creatinine",
+      "unit": "mg/dL",
+      "type": "number",
+      "required": true,
+      "allowed_min": 0.1,
+      "allowed_max": 80,
+      "normal_min": 0.6,
+      "normal_max": 1.3,
+      "sex_specific": {
+        "M": [
+          0.7,
+          1.3
+        ],
+        "F": [
+          0.6,
+          1.1
+        ]
+      },
+      "hint": "Normal creatinine: 0.7\u20131.3 (M) / 0.6\u20131.1 (F) mg/dL",
+      "name": "sc",
+      "is_numeric": true,
+      "training_median": 1.3,
+      "training_min": 0.4,
+      "training_max": 76.0
+    },
+    {
+      "label": "Serum sodium",
+      "unit": "mEq/L",
+      "type": "number",
+      "required": true,
+      "allowed_min": 90,
+      "allowed_max": 180,
+      "normal_min": 135,
+      "normal_max": 145,
+      "hint": "Normal sodium: 135\u2013145 mEq/L",
+      "name": "sod",
+      "is_numeric": true,
+      "training_median": 138.0,
+      "training_min": 4.5,
+      "training_max": 163.0
+    },
+    {
+      "label": "Serum potassium",
+      "unit": "mEq/L",
+      "type": "number",
+      "required": true,
+      "allowed_min": 1.5,
+      "allowed_max": 50,
+      "normal_min": 3.5,
+      "normal_max": 5.1,
+      "hint": "Normal potassium: 3.5\u20135.1 mEq/L",
+      "name": "pot",
+      "is_numeric": true,
+      "training_median": 4.4,
+      "training_min": 2.5,
+      "training_max": 47.0
+    },
+    {
+      "label": "Hemoglobin",
+      "unit": "g/dL",
+      "type": "number",
+      "required": true,
+      "allowed_min": 2,
+      "allowed_max": 22,
+      "normal_min": 12.0,
+      "normal_max": 17.5,
+      "sex_specific": {
+        "M": [
+          13.5,
+          17.5
+        ],
+        "F": [
+          12.0,
+          15.5
+        ]
+      },
+      "hint": "Normal hemoglobin: 13.5\u201317.5 (M) / 12.0\u201315.5 (F) g/dL",
+      "name": "hemo",
+      "is_numeric": true,
+      "training_median": 12.65,
+      "training_min": 3.1,
+      "training_max": 17.8
+    },
+    {
+      "label": "Packed cell volume (hematocrit)",
+      "unit": "%",
+      "type": "number",
+      "required": false,
+      "allowed_min": 5,
+      "allowed_max": 65,
+      "normal_min": 36,
+      "normal_max": 50,
+      "sex_specific": {
+        "M": [
+          41,
+          50
+        ],
+        "F": [
+          36,
+          44
+        ]
+      },
+      "hint": "Normal PCV: 41\u201350% (M) / 36\u201344% (F)",
+      "name": "pcv",
+      "is_numeric": true,
+      "training_median": 40.0,
+      "training_min": 9.0,
+      "training_max": 54.0
+    },
+    {
+      "label": "White blood cell count",
+      "unit": "cells/cumm",
+      "type": "number",
+      "required": false,
+      "allowed_min": 1000,
+      "allowed_max": 40000,
+      "normal_min": 4000,
+      "normal_max": 11000,
+      "hint": "Normal WBC: 4,000\u201311,000 cells/cumm",
+      "name": "wbcc",
+      "is_numeric": true,
+      "training_median": 8000.0,
+      "training_min": 2200.0,
+      "training_max": 26400.0
+    },
+    {
+      "label": "Red blood cell count",
+      "unit": "millions/cmm",
+      "type": "number",
+      "required": false,
+      "allowed_min": 1.0,
+      "allowed_max": 9.0,
+      "normal_min": 4.0,
+      "normal_max": 5.9,
+      "sex_specific": {
+        "M": [
+          4.5,
+          5.9
+        ],
+        "F": [
+          4.1,
+          5.1
+        ]
+      },
+      "hint": "Normal RBC: 4.5\u20135.9 (M) / 4.1\u20135.1 (F) million/cmm",
+      "name": "rbcc",
+      "is_numeric": true,
+      "training_median": 4.8,
+      "training_min": 2.1,
+      "training_max": 8.0
+    },
+    {
+      "label": "High blood pressure (hypertension)",
+      "unit": "",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": "no",
+          "label": "No"
+        },
+        {
+          "value": "yes",
+          "label": "Yes"
+        }
+      ],
+      "normal_values": [
+        "no"
+      ],
+      "hint": "Diagnosed hypertension",
+      "name": "htn",
+      "is_numeric": false,
+      "training_median": "no"
+    },
+    {
+      "label": "Diabetes mellitus",
+      "unit": "",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": "no",
+          "label": "No"
+        },
+        {
+          "value": "yes",
+          "label": "Yes"
+        }
+      ],
+      "normal_values": [
+        "no"
+      ],
+      "hint": "Diagnosed diabetes",
+      "name": "dm",
+      "is_numeric": false,
+      "training_median": "no"
+    },
+    {
+      "label": "Coronary artery disease",
+      "unit": "",
+      "type": "select",
+      "required": false,
+      "options": [
+        {
+          "value": "no",
+          "label": "No"
+        },
+        {
+          "value": "yes",
+          "label": "Yes"
+        }
+      ],
+      "normal_values": [
+        "no"
+      ],
+      "hint": "History of coronary artery disease",
+      "name": "cad",
+      "is_numeric": false,
+      "training_median": "no"
+    },
+    {
+      "label": "Appetite",
+      "unit": "",
+      "type": "select",
+      "required": false,
+      "options": [
+        {
+          "value": "good",
+          "label": "Good"
+        },
+        {
+          "value": "poor",
+          "label": "Poor"
+        }
+      ],
+      "normal_values": [
+        "good"
+      ],
+      "hint": "Recent appetite",
+      "name": "appet",
+      "is_numeric": false,
+      "training_median": "good"
+    },
+    {
+      "label": "Swelling in feet or ankles (pedal edema)",
+      "unit": "",
+      "type": "select",
+      "required": false,
+      "options": [
+        {
+          "value": "no",
+          "label": "No"
+        },
+        {
+          "value": "yes",
+          "label": "Yes"
+        }
+      ],
+      "normal_values": [
+        "no"
+      ],
+      "hint": "Fluid retention in lower limbs",
+      "name": "pe",
+      "is_numeric": false,
+      "training_median": "no"
+    },
+    {
+      "label": "Anemia",
+      "unit": "",
+      "type": "select",
+      "required": false,
+      "options": [
+        {
+          "value": "no",
+          "label": "No"
+        },
+        {
+          "value": "yes",
+          "label": "Yes"
+        }
+      ],
+      "normal_values": [
+        "no"
+      ],
+      "hint": "Known anemia",
+      "name": "ane",
+      "is_numeric": false,
+      "training_median": "no"
+    }
+  ],
+  "thresholds": {
+    "low_cutoff": 0.345,
+    "high_cutoff": 0.5,
+    "threshold_fallback": false,
+    "high_strategy": "precision_0.70"
+  },
+  "cv_metrics": {
+    "roc_auc": {
+      "mean": 1.0,
+      "std": 0.0
+    },
+    "pr_auc": {
+      "mean": 1.0,
+      "std": 0.0
+    }
+  },
+  "cv_all_candidates": {
+    "logistic_regression": {
+      "roc_auc": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "pr_auc": {
+        "mean": 1.0,
+        "std": 0.0
+      }
+    },
+    "lightgbm": {
+      "roc_auc": {
+        "mean": 0.9994444444444445,
+        "std": 0.0009967152843338687
+      },
+      "pr_auc": {
+        "mean": 0.9996843403649983,
+        "std": 0.000562958820637225
+      }
+    }
+  },
+  "test_metrics": {
+    "roc_auc": 0.9993,
+    "pr_auc": 0.9996,
+    "brier": 0.0305,
+    "at_low_cutoff": {
+      "cutoff": 0.345,
+      "recall": 0.96,
+      "precision": 1.0
+    },
+    "at_high_cutoff": {
+      "cutoff": 0.5,
+      "recall": 0.92,
+      "precision": 1.0
+    },
+    "calibration_table": [
+      {
+        "bin": "0.0-0.2",
+        "count": 28,
+        "mean_predicted": 0.0735,
+        "fraction_positive": 0.0
+      },
+      {
+        "bin": "0.2-0.4",
+        "count": 4,
+        "mean_predicted": 0.2843,
+        "fraction_positive": 0.5
+      },
+      {
+        "bin": "0.4-0.6",
+        "count": 3,
+        "mean_predicted": 0.4755,
+        "fraction_positive": 1.0
+      },
+      {
+        "bin": "0.6-0.8",
+        "count": 1,
+        "mean_predicted": 0.6471,
+        "fraction_positive": 1.0
+      },
+      {
+        "bin": "0.8-1.0",
+        "count": 44,
+        "mean_predicted": 0.9717,
+        "fraction_positive": 1.0
+      }
+    ]
+  },
+  "subgroup_metrics": {
+    "age_band": {
+      "<40": {
+        "n": 18,
+        "positives": 6,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "recall": 0.8333,
+        "precision": 1.0,
+        "brier": 0.0581
+      },
+      "40-59": {
+        "n": 27,
+        "positives": 16,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "recall": 1.0,
+        "precision": 1.0,
+        "brier": 0.0269
+      },
+      "60+": {
+        "n": 34,
+        "positives": 27,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "recall": 0.963,
+        "precision": 1.0,
+        "brier": 0.0197
+      }
+    }
+  },
+  "population_restriction": {
+    "note": "Hospital cohort from Apollo Hospitals, Tamil Nadu, India."
+  },
+  "known_limits": [
+    "Small dataset (400 rows) with sharp separation between CKD and control cases; near-perfect metrics on this benchmark should be treated cautiously in real-world screening.",
+    "Contains missing values in several laboratory and microscopy fields."
+  ],
+  "gate_min_recall": 0.95,
+  "gate_passed": true,
+  "typical_auc_range": "0.97+",
+  "artifact_size_kb": 10.7,
+  "model_sha256": "5317144504a16a24d8152ed4ae157e94060c8180442a4ee514739809434bb319",
+  "trained_at": "2026-12-02T13:44:59.834948+00:00"
+}

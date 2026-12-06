@@ -1,0 +1,44 @@
+# Secrets & environment files
+.env
+.env.local
+.env.*.local
+backend/.env
+frontend/.env
+
+# ML datasets (downloaded at training time; never committed)
+ml/data/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+frontend/.vite/
+*.local
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+
+# Prompt / specification Word documents & raw prompt folder
+*.docx
+files/
+
+# Internal session archive
+CONVERSATION_ARCHIVE.md
+
+# Promo video & presentation virtualenvs / temporary build artifacts
+.tts-venv/
+promo-video/scripts/_audio_tmp/
+promo-video/out/qa-frames/
+promo-video/out/qa-frames-vertical/

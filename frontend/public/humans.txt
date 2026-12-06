@@ -1,0 +1,13 @@
+/* TEAM */
+Aditya Kumar
+Akshat Saxena
+Contact: hpaditya87857@gmail.com | 7505762707
+
+/* PRODUCT */
+Sparkers Health — Screening-support risk estimation from medical lab reports.
+Not a diagnostic tool.
+
+/* STACK */
+Backend: Python 3.11+, FastAPI, scikit-learn, LightGBM, pdfplumber, Tesseract OCR
+Database & Auth: Supabase (PostgreSQL with Row-Level Security, Auth, Storage)
+Frontend: Vite, React, Tailwind CSS, GSAP, Lenis, Framer Motion

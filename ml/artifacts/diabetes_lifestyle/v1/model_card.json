@@ -1,0 +1,688 @@
+{
+  "model_key": "diabetes_lifestyle",
+  "version": "v1",
+  "disease": "diabetes",
+  "title": "Diabetes (Lifestyle & History \u2014 CDC BRFSS)",
+  "model_type": "lightgbm",
+  "calibration_method": "isotonic",
+  "selection_metric": "pr_auc",
+  "dataset_name": "CDC Diabetes Health Indicators (UCI #891)",
+  "dataset_url": "https://archive.ics.uci.edu/dataset/891/cdc+diabetes+health+indicators",
+  "license": "CC BY 4.0",
+  "citation": "CDC Behavioral Risk Factor Surveillance System (BRFSS) 2015; Teboul, A. / UCI Machine Learning Repository #891.",
+  "n_rows": 253680,
+  "positive_rate": 0.1393,
+  "fields": [
+    {
+      "label": "High blood pressure history",
+      "unit": "",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": 0,
+          "label": "No"
+        },
+        {
+          "value": 1,
+          "label": "Yes"
+        }
+      ],
+      "allowed_min": 0,
+      "allowed_max": 1,
+      "normal_min": 0,
+      "normal_max": 0,
+      "hint": "Ever told you have high blood pressure?",
+      "name": "HighBP",
+      "is_numeric": true,
+      "training_median": 0.0,
+      "training_min": 0.0,
+      "training_max": 1.0
+    },
+    {
+      "label": "High cholesterol history",
+      "unit": "",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": 0,
+          "label": "No"
+        },
+        {
+          "value": 1,
+          "label": "Yes"
+        }
+      ],
+      "allowed_min": 0,
+      "allowed_max": 1,
+      "normal_min": 0,
+      "normal_max": 0,
+      "hint": "Ever told your cholesterol is high?",
+      "name": "HighChol",
+      "is_numeric": true,
+      "training_median": 0.0,
+      "training_min": 0.0,
+      "training_max": 1.0
+    },
+    {
+      "label": "Cholesterol checked in past 5 years",
+      "unit": "",
+      "type": "select",
+      "required": false,
+      "options": [
+        {
+          "value": 0,
+          "label": "No"
+        },
+        {
+          "value": 1,
+          "label": "Yes"
+        }
+      ],
+      "allowed_min": 0,
+      "allowed_max": 1,
+      "normal_min": 1,
+      "normal_max": 1,
+      "hint": "Cholesterol check within last 5 years",
+      "name": "CholCheck",
+      "is_numeric": true,
+      "training_median": 1.0,
+      "training_min": 0.0,
+      "training_max": 1.0
+    },
+    {
+      "label": "Body mass index (BMI)",
+      "unit": "kg/m2",
+      "type": "number",
+      "required": true,
+      "allowed_min": 10,
+      "allowed_max": 98,
+      "normal_min": 18.5,
+      "normal_max": 24.9,
+      "hint": "Normal BMI: 18.5\u201324.9 kg/m2",
+      "name": "BMI",
+      "is_numeric": true,
+      "training_median": 27.0,
+      "training_min": 12.0,
+      "training_max": 98.0
+    },
+    {
+      "label": "Smoked at least 100 cigarettes in lifetime",
+      "unit": "",
+      "type": "select",
+      "required": false,
+      "options": [
+        {
+          "value": 0,
+          "label": "No"
+        },
+        {
+          "value": 1,
+          "label": "Yes"
+        }
+      ],
+      "allowed_min": 0,
+      "allowed_max": 1,
+      "normal_min": 0,
+      "normal_max": 0,
+      "hint": "Lifetime smoking history",
+      "name": "Smoker",
+      "is_numeric": true,
+      "training_median": 0.0,
+      "training_min": 0.0,
+      "training_max": 1.0
+    },
+    {
+      "label": "History of stroke",
+      "unit": "",
+      "type": "select",
+      "required": false,
+      "options": [
+        {
+          "value": 0,
+          "label": "No"
+        },
+        {
+          "value": 1,
+          "label": "Yes"
+        }
+      ],
+      "allowed_min": 0,
+      "allowed_max": 1,
+      "normal_min": 0,
+      "normal_max": 0,
+      "hint": "Ever told you had a stroke?",
+      "name": "Stroke",
+      "is_numeric": true,
+      "training_median": 0.0,
+      "training_min": 0.0,
+      "training_max": 1.0
+    },
+    {
+      "label": "Coronary heart disease or heart attack history",
+      "unit": "",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": 0,
+          "label": "No"
+        },
+        {
+          "value": 1,
+          "label": "Yes"
+        }
+      ],
+      "allowed_min": 0,
+      "allowed_max": 1,
+      "normal_min": 0,
+      "normal_max": 0,
+      "hint": "Prior heart disease or myocardial infarction",
+      "name": "HeartDiseaseorAttack",
+      "is_numeric": true,
+      "training_median": 0.0,
+      "training_min": 0.0,
+      "training_max": 1.0
+    },
+    {
+      "label": "Physical activity in past 30 days",
+      "unit": "",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": 0,
+          "label": "No"
+        },
+        {
+          "value": 1,
+          "label": "Yes"
+        }
+      ],
+      "allowed_min": 0,
+      "allowed_max": 1,
+      "normal_min": 1,
+      "normal_max": 1,
+      "hint": "Any exercise outside regular job",
+      "name": "PhysActivity",
+      "is_numeric": true,
+      "training_median": 1.0,
+      "training_min": 0.0,
+      "training_max": 1.0
+    },
+    {
+      "label": "Eats fruit 1+ times per day",
+      "unit": "",
+      "type": "select",
+      "required": false,
+      "options": [
+        {
+          "value": 0,
+          "label": "No"
+        },
+        {
+          "value": 1,
+          "label": "Yes"
+        }
+      ],
+      "allowed_min": 0,
+      "allowed_max": 1,
+      "normal_min": 1,
+      "normal_max": 1,
+      "hint": "Daily fruit intake",
+      "name": "Fruits",
+      "is_numeric": true,
+      "training_median": 1.0,
+      "training_min": 0.0,
+      "training_max": 1.0
+    },
+    {
+      "label": "Eats vegetables 1+ times per day",
+      "unit": "",
+      "type": "select",
+      "required": false,
+      "options": [
+        {
+          "value": 0,
+          "label": "No"
+        },
+        {
+          "value": 1,
+          "label": "Yes"
+        }
+      ],
+      "allowed_min": 0,
+      "allowed_max": 1,
+      "normal_min": 1,
+      "normal_max": 1,
+      "hint": "Daily vegetable intake",
+      "name": "Veggies",
+      "is_numeric": true,
+      "training_median": 1.0,
+      "training_min": 0.0,
+      "training_max": 1.0
+    },
+    {
+      "label": "Heavy alcohol consumption",
+      "unit": "",
+      "type": "select",
+      "required": false,
+      "options": [
+        {
+          "value": 0,
+          "label": "No"
+        },
+        {
+          "value": 1,
+          "label": "Yes"
+        }
+      ],
+      "allowed_min": 0,
+      "allowed_max": 1,
+      "normal_min": 0,
+      "normal_max": 0,
+      "hint": "Adult men >14 drinks/wk or women >7 drinks/wk",
+      "name": "HvyAlcoholConsump",
+      "is_numeric": true,
+      "training_median": 0.0,
+      "training_min": 0.0,
+      "training_max": 1.0
+    },
+    {
+      "label": "Has healthcare coverage",
+      "unit": "",
+      "type": "select",
+      "required": false,
+      "options": [
+        {
+          "value": 0,
+          "label": "No"
+        },
+        {
+          "value": 1,
+          "label": "Yes"
+        }
+      ],
+      "allowed_min": 0,
+      "allowed_max": 1,
+      "normal_min": 1,
+      "normal_max": 1,
+      "hint": "Any health insurance or plan",
+      "name": "AnyHealthcare",
+      "is_numeric": true,
+      "training_median": 1.0,
+      "training_min": 0.0,
+      "training_max": 1.0
+    },
+    {
+      "label": "Could not see doctor due to cost (past year)",
+      "unit": "",
+      "type": "select",
+      "required": false,
+      "options": [
+        {
+          "value": 0,
+          "label": "No"
+        },
+        {
+          "value": 1,
+          "label": "Yes"
+        }
+      ],
+      "allowed_min": 0,
+      "allowed_max": 1,
+      "normal_min": 0,
+      "normal_max": 0,
+      "hint": "Cost barrier in last 12 months",
+      "name": "NoDocbcCost",
+      "is_numeric": true,
+      "training_median": 0.0,
+      "training_min": 0.0,
+      "training_max": 1.0
+    },
+    {
+      "label": "General self-rated health",
+      "unit": "scale 1\u20135",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": 1,
+          "label": "1 \u2014 Excellent"
+        },
+        {
+          "value": 2,
+          "label": "2 \u2014 Very good"
+        },
+        {
+          "value": 3,
+          "label": "3 \u2014 Good"
+        },
+        {
+          "value": 4,
+          "label": "4 \u2014 Fair"
+        },
+        {
+          "value": 5,
+          "label": "5 \u2014 Poor"
+        }
+      ],
+      "allowed_min": 1,
+      "allowed_max": 5,
+      "normal_min": 1,
+      "normal_max": 3,
+      "hint": "1 = Excellent to 5 = Poor",
+      "name": "GenHlth",
+      "is_numeric": true,
+      "training_median": 2.0,
+      "training_min": 1.0,
+      "training_max": 5.0
+    },
+    {
+      "label": "Days of poor mental health (past 30 days)",
+      "unit": "days",
+      "type": "number",
+      "required": false,
+      "allowed_min": 0,
+      "allowed_max": 30,
+      "normal_min": 0,
+      "normal_max": 5,
+      "hint": "0 to 30 days",
+      "name": "MentHlth",
+      "is_numeric": true,
+      "training_median": 0.0,
+      "training_min": 0.0,
+      "training_max": 30.0
+    },
+    {
+      "label": "Days of poor physical health (past 30 days)",
+      "unit": "days",
+      "type": "number",
+      "required": false,
+      "allowed_min": 0,
+      "allowed_max": 30,
+      "normal_min": 0,
+      "normal_max": 5,
+      "hint": "0 to 30 days",
+      "name": "PhysHlth",
+      "is_numeric": true,
+      "training_median": 0.0,
+      "training_min": 0.0,
+      "training_max": 30.0
+    },
+    {
+      "label": "Serious difficulty walking or climbing stairs",
+      "unit": "",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": 0,
+          "label": "No"
+        },
+        {
+          "value": 1,
+          "label": "Yes"
+        }
+      ],
+      "allowed_min": 0,
+      "allowed_max": 1,
+      "normal_min": 0,
+      "normal_max": 0,
+      "hint": "Mobility limitation",
+      "name": "DiffWalk",
+      "is_numeric": true,
+      "training_median": 0.0,
+      "training_min": 0.0,
+      "training_max": 1.0
+    },
+    {
+      "label": "Biological sex",
+      "unit": "",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": 0,
+          "label": "Female"
+        },
+        {
+          "value": 1,
+          "label": "Male"
+        }
+      ],
+      "allowed_min": 0,
+      "allowed_max": 1,
+      "normal_min": 0,
+      "normal_max": 1,
+      "hint": "Female or Male",
+      "name": "Sex",
+      "is_numeric": true,
+      "training_median": 0.0,
+      "training_min": 0.0,
+      "training_max": 1.0
+    },
+    {
+      "label": "Age band",
+      "unit": "band",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": 1,
+          "label": "18\u201324 years"
+        },
+        {
+          "value": 2,
+          "label": "25\u201329 years"
+        },
+        {
+          "value": 3,
+          "label": "30\u201334 years"
+        },
+        {
+          "value": 4,
+          "label": "35\u201339 years"
+        },
+        {
+          "value": 5,
+          "label": "40\u201344 years"
+        },
+        {
+          "value": 6,
+          "label": "45\u201349 years"
+        },
+        {
+          "value": 7,
+          "label": "50\u201354 years"
+        },
+        {
+          "value": 8,
+          "label": "55\u201359 years"
+        },
+        {
+          "value": 9,
+          "label": "60\u201364 years"
+        },
+        {
+          "value": 10,
+          "label": "65\u201369 years"
+        },
+        {
+          "value": 11,
+          "label": "70\u201374 years"
+        },
+        {
+          "value": 12,
+          "label": "75\u201379 years"
+        },
+        {
+          "value": 13,
+          "label": "80+ years"
+        }
+      ],
+      "allowed_min": 1,
+      "allowed_max": 13,
+      "normal_min": 1,
+      "normal_max": 13,
+      "hint": "CDC 13-level adult age band",
+      "name": "Age",
+      "is_numeric": true,
+      "training_median": 8.0,
+      "training_min": 1.0,
+      "training_max": 13.0
+    }
+  ],
+  "thresholds": {
+    "low_cutoff": 0.05,
+    "high_cutoff": 0.66,
+    "threshold_fallback": false,
+    "high_strategy": "precision_0.70"
+  },
+  "cv_metrics": {
+    "roc_auc": {
+      "mean": 0.8293663173058545,
+      "std": 0.0018041388548653188
+    },
+    "pr_auc": {
+      "mean": 0.43287516855946423,
+      "std": 0.005978122310290003
+    }
+  },
+  "cv_all_candidates": {
+    "logistic_regression": {
+      "roc_auc": {
+        "mean": 0.8222743668755524,
+        "std": 0.0016162179616477027
+      },
+      "pr_auc": {
+        "mean": 0.4046444223897169,
+        "std": 0.004266220763344152
+      }
+    },
+    "lightgbm": {
+      "roc_auc": {
+        "mean": 0.8293663173058545,
+        "std": 0.0018041388548653188
+      },
+      "pr_auc": {
+        "mean": 0.43287516855946423,
+        "std": 0.005978122310290003
+      }
+    }
+  },
+  "test_metrics": {
+    "roc_auc": 0.8257,
+    "pr_auc": 0.4209,
+    "brier": 0.0976,
+    "at_low_cutoff": {
+      "cutoff": 0.05,
+      "recall": 0.9501,
+      "precision": 0.2175
+    },
+    "at_high_cutoff": {
+      "cutoff": 0.66,
+      "recall": 0.0298,
+      "precision": 0.6573
+    },
+    "calibration_table": [
+      {
+        "bin": "0.0-0.2",
+        "count": 37246,
+        "mean_predicted": 0.0607,
+        "fraction_positive": 0.0621
+      },
+      {
+        "bin": "0.2-0.4",
+        "count": 9130,
+        "mean_predicted": 0.2852,
+        "fraction_positive": 0.288
+      },
+      {
+        "bin": "0.4-0.6",
+        "count": 3667,
+        "mean_predicted": 0.4762,
+        "fraction_positive": 0.4592
+      },
+      {
+        "bin": "0.6-0.8",
+        "count": 674,
+        "mean_predicted": 0.6611,
+        "fraction_positive": 0.632
+      },
+      {
+        "bin": "0.8-1.0",
+        "count": 19,
+        "mean_predicted": 0.8417,
+        "fraction_positive": 0.8947
+      }
+    ]
+  },
+  "subgroup_metrics": {
+    "sex": {
+      "female": {
+        "n": 28531,
+        "positives": 3685,
+        "roc_auc": 0.8359,
+        "pr_auc": 0.4176,
+        "recall": 0.949,
+        "precision": 0.2148,
+        "brier": 0.0909
+      },
+      "male": {
+        "n": 22205,
+        "positives": 3384,
+        "roc_auc": 0.8119,
+        "pr_auc": 0.4247,
+        "recall": 0.9512,
+        "precision": 0.2205,
+        "brier": 0.1062
+      }
+    },
+    "age_band": {
+      "18-39": {
+        "n": 7749,
+        "positives": 258,
+        "roc_auc": 0.8452,
+        "pr_auc": 0.2717,
+        "recall": 0.655,
+        "precision": 0.1414,
+        "brier": 0.0278
+      },
+      "40-59": {
+        "n": 18361,
+        "positives": 1949,
+        "roc_auc": 0.8346,
+        "pr_auc": 0.3887,
+        "recall": 0.9169,
+        "precision": 0.187,
+        "brier": 0.0778
+      },
+      "60+": {
+        "n": 24626,
+        "positives": 4862,
+        "roc_auc": 0.7724,
+        "pr_auc": 0.439,
+        "recall": 0.979,
+        "precision": 0.2365,
+        "brier": 0.1343
+      }
+    }
+  },
+  "population_restriction": {
+    "min_age": 18,
+    "note": "Trained on US adult survey respondents aged 18+."
+  },
+  "known_limits": [
+    "Self-reported telephone survey responses rather than laboratory measurements.",
+    "Target merges prediabetes and diabetes into one positive class.",
+    "Socioeconomic columns (Income and Education) were intentionally excluded to avoid proxy bias."
+  ],
+  "gate_min_recall": 0.75,
+  "gate_passed": true,
+  "typical_auc_range": "0.78 - 0.84",
+  "artifact_size_kb": 633.74,
+  "model_sha256": "f0e54245f9bffcb3ba0dc02c313f6de672301f5ae2a3ceafb5f971c1f954c0cc",
+  "trained_at": "2026-12-02T13:44:46.965426+00:00"
+}

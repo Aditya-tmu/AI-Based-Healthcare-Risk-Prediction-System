@@ -1,0 +1,351 @@
+{
+  "model_key": "liver",
+  "version": "v1",
+  "disease": "liver",
+  "title": "Liver Disease (ILPD)",
+  "model_type": "logistic_regression",
+  "calibration_method": "sigmoid",
+  "selection_metric": "roc_auc",
+  "dataset_name": "Indian Liver Patient Dataset (UCI #225)",
+  "dataset_url": "https://archive.ics.uci.edu/dataset/225/ilpd+indian+liver+patient+dataset",
+  "license": "CC BY 4.0",
+  "citation": "Ramana, B.V., Babu, M.S.P., & Venkateswarlu, N.B. (2012). ILPD (Indian Liver Patient Dataset). UCI Machine Learning Repository #225.",
+  "n_rows": 583,
+  "positive_rate": 0.7136,
+  "fields": [
+    {
+      "label": "Age",
+      "unit": "years",
+      "type": "number",
+      "required": true,
+      "allowed_min": 1,
+      "allowed_max": 110,
+      "normal_min": 18,
+      "normal_max": 85,
+      "hint": "Age in years",
+      "name": "Age",
+      "is_numeric": true,
+      "training_median": 45.0,
+      "training_min": 4.0,
+      "training_max": 90.0
+    },
+    {
+      "label": "Biological sex",
+      "unit": "",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": "Female",
+          "label": "Female"
+        },
+        {
+          "value": "Male",
+          "label": "Male"
+        }
+      ],
+      "hint": "Male or Female",
+      "name": "Gender",
+      "is_numeric": false,
+      "training_median": "Male"
+    },
+    {
+      "label": "Total bilirubin",
+      "unit": "mg/dL",
+      "type": "number",
+      "required": true,
+      "allowed_min": 0.1,
+      "allowed_max": 80,
+      "normal_min": 0.2,
+      "normal_max": 1.2,
+      "hint": "Normal total bilirubin: 0.2\u20131.2 mg/dL",
+      "name": "TB",
+      "is_numeric": true,
+      "training_median": 1.0,
+      "training_min": 0.4,
+      "training_max": 75.0
+    },
+    {
+      "label": "Direct (conjugated) bilirubin",
+      "unit": "mg/dL",
+      "type": "number",
+      "required": true,
+      "allowed_min": 0.0,
+      "allowed_max": 40,
+      "normal_min": 0.0,
+      "normal_max": 0.3,
+      "hint": "Normal direct bilirubin: 0.0\u20130.3 mg/dL",
+      "name": "DB",
+      "is_numeric": true,
+      "training_median": 0.3,
+      "training_min": 0.1,
+      "training_max": 19.7
+    },
+    {
+      "label": "Alkaline phosphatase (ALP)",
+      "unit": "U/L",
+      "type": "number",
+      "required": true,
+      "allowed_min": 15,
+      "allowed_max": 2500,
+      "normal_min": 44,
+      "normal_max": 147,
+      "hint": "Normal ALP: 44\u2013147 U/L",
+      "name": "Alkphos",
+      "is_numeric": true,
+      "training_median": 208.0,
+      "training_min": 63.0,
+      "training_max": 2110.0
+    },
+    {
+      "label": "SGPT (ALT / Alanine aminotransferase)",
+      "unit": "U/L",
+      "type": "number",
+      "required": true,
+      "allowed_min": 1,
+      "allowed_max": 2500,
+      "normal_min": 7,
+      "normal_max": 55,
+      "sex_specific": {
+        "M": [
+          10,
+          55
+        ],
+        "F": [
+          7,
+          35
+        ]
+      },
+      "hint": "Normal SGPT/ALT: up to 55 (M) / 35 (F) U/L",
+      "name": "Sgpt",
+      "is_numeric": true,
+      "training_median": 35.0,
+      "training_min": 10.0,
+      "training_max": 2000.0
+    },
+    {
+      "label": "SGOT (AST / Aspartate aminotransferase)",
+      "unit": "U/L",
+      "type": "number",
+      "required": true,
+      "allowed_min": 1,
+      "allowed_max": 5000,
+      "normal_min": 8,
+      "normal_max": 48,
+      "sex_specific": {
+        "M": [
+          10,
+          48
+        ],
+        "F": [
+          8,
+          35
+        ]
+      },
+      "hint": "Normal SGOT/AST: 8\u201348 U/L",
+      "name": "Sgot",
+      "is_numeric": true,
+      "training_median": 42.0,
+      "training_min": 10.0,
+      "training_max": 4929.0
+    },
+    {
+      "label": "Total serum protein",
+      "unit": "g/dL",
+      "type": "number",
+      "required": true,
+      "allowed_min": 2.0,
+      "allowed_max": 12.0,
+      "normal_min": 6.0,
+      "normal_max": 8.3,
+      "hint": "Normal total protein: 6.0\u20138.3 g/dL",
+      "name": "TP",
+      "is_numeric": true,
+      "training_median": 6.6,
+      "training_min": 2.7,
+      "training_max": 9.6
+    },
+    {
+      "label": "Serum albumin",
+      "unit": "g/dL",
+      "type": "number",
+      "required": true,
+      "allowed_min": 0.5,
+      "allowed_max": 7.0,
+      "normal_min": 3.5,
+      "normal_max": 5.2,
+      "hint": "Normal albumin: 3.5\u20135.2 g/dL",
+      "name": "ALB",
+      "is_numeric": true,
+      "training_median": 3.1,
+      "training_min": 0.9,
+      "training_max": 5.5
+    },
+    {
+      "label": "Albumin-to-globulin (A/G) ratio",
+      "unit": "ratio",
+      "type": "number",
+      "required": false,
+      "allowed_min": 0.1,
+      "allowed_max": 4.0,
+      "normal_min": 1.1,
+      "normal_max": 2.5,
+      "hint": "Normal A/G ratio: 1.1\u20132.5 (auto-derived from protein & albumin if left blank)",
+      "name": "A/G Ratio",
+      "is_numeric": true,
+      "training_median": 0.95,
+      "training_min": 0.3,
+      "training_max": 2.8
+    }
+  ],
+  "thresholds": {
+    "low_cutoff": 0.345,
+    "high_cutoff": 0.5,
+    "threshold_fallback": false,
+    "high_strategy": "precision_0.70"
+  },
+  "cv_metrics": {
+    "roc_auc": {
+      "mean": 0.7197413175854304,
+      "std": 0.03891440622969653
+    },
+    "pr_auc": {
+      "mean": 0.8780674751268669,
+      "std": 0.022552905550651047
+    }
+  },
+  "cv_all_candidates": {
+    "logistic_regression": {
+      "roc_auc": {
+        "mean": 0.7197413175854304,
+        "std": 0.03891440622969653
+      },
+      "pr_auc": {
+        "mean": 0.8780674751268669,
+        "std": 0.022552905550651047
+      }
+    },
+    "lightgbm": {
+      "roc_auc": {
+        "mean": 0.7152384928504332,
+        "std": 0.03986359782019161
+      },
+      "pr_auc": {
+        "mean": 0.8710927621118365,
+        "std": 0.024331432270412023
+      }
+    }
+  },
+  "test_metrics": {
+    "roc_auc": 0.8288,
+    "pr_auc": 0.9344,
+    "brier": 0.1589,
+    "at_low_cutoff": {
+      "cutoff": 0.345,
+      "recall": 1.0,
+      "precision": 0.7094
+    },
+    "at_high_cutoff": {
+      "cutoff": 0.5,
+      "recall": 0.9639,
+      "precision": 0.7143
+    },
+    "calibration_table": [
+      {
+        "bin": "0.0-0.2",
+        "count": 0,
+        "mean_predicted": null,
+        "fraction_positive": null
+      },
+      {
+        "bin": "0.2-0.4",
+        "count": 0,
+        "mean_predicted": null,
+        "fraction_positive": null
+      },
+      {
+        "bin": "0.4-0.6",
+        "count": 26,
+        "mean_predicted": 0.5391,
+        "fraction_positive": 0.3846
+      },
+      {
+        "bin": "0.6-0.8",
+        "count": 50,
+        "mean_predicted": 0.6873,
+        "fraction_positive": 0.64
+      },
+      {
+        "bin": "0.8-1.0",
+        "count": 41,
+        "mean_predicted": 0.9093,
+        "fraction_positive": 1.0
+      }
+    ]
+  },
+  "subgroup_metrics": {
+    "sex": {
+      "female": {
+        "n": 27,
+        "positives": 19,
+        "roc_auc": 0.6645,
+        "pr_auc": 0.8647,
+        "recall": 1.0,
+        "precision": 0.7037,
+        "brier": 0.1882
+      },
+      "male": {
+        "n": 90,
+        "positives": 64,
+        "roc_auc": 0.8714,
+        "pr_auc": 0.9507,
+        "recall": 1.0,
+        "precision": 0.7111,
+        "brier": 0.1501
+      }
+    },
+    "age_band": {
+      "<40": {
+        "n": 44,
+        "positives": 30,
+        "roc_auc": 0.8262,
+        "pr_auc": 0.9263,
+        "recall": 1.0,
+        "precision": 0.6818,
+        "brier": 0.1679
+      },
+      "40-59": {
+        "n": 39,
+        "positives": 28,
+        "roc_auc": 0.8701,
+        "pr_auc": 0.9557,
+        "recall": 1.0,
+        "precision": 0.7179,
+        "brier": 0.1463
+      },
+      "60+": {
+        "n": 34,
+        "positives": 25,
+        "roc_auc": 0.8267,
+        "pr_auc": 0.9436,
+        "recall": 1.0,
+        "precision": 0.7353,
+        "brier": 0.1616
+      }
+    }
+  },
+  "population_restriction": {
+    "note": "Regional Indian patient cohort (583 rows); female subgroup performance should be reviewed carefully."
+  },
+  "known_limits": [
+    "Collected from northeast Andhra Pradesh, India; baseline enzyme distributions may differ elsewhere.",
+    "Published evaluations note lower specificity/AUC and differing performance for female patients; check subgroup metrics.",
+    "Modest ROC-AUC (typically 0.70 - 0.80); use only as a supporting screening cue."
+  ],
+  "gate_min_recall": 0.7,
+  "gate_passed": true,
+  "typical_auc_range": "0.70 - 0.80",
+  "artifact_size_kb": 5.52,
+  "model_sha256": "d0cf7cc8c1063a0effc8f7b3c58e269944dd41d631287533423a49ea1cd66755",
+  "trained_at": "2026-12-02T13:45:05.894322+00:00"
+}

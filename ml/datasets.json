@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "datasets": [
+    {
+      "key": "diabetes_lab",
+      "disease": "diabetes",
+      "loader": "csv_url",
+      "url": "https://raw.githubusercontent.com/jbrownlee/Datasets/master/pima-indians-diabetes.data.csv",
+      "header": null,
+      "columns": [
+        "pregnancies",
+        "glucose",
+        "blood_pressure",
+        "skin_thickness",
+        "insulin",
+        "bmi",
+        "pedigree",
+        "age",
+        "outcome"
+      ],
+      "target": "outcome",
+      "positive": 1,
+      "zero_is_missing": [
+        "glucose",
+        "blood_pressure",
+        "skin_thickness",
+        "insulin",
+        "bmi"
+      ]
+    },
+    {
+      "key": "diabetes_lifestyle",
+      "disease": "diabetes",
+      "loader": "ucimlrepo",
+      "uci_id": 891,
+      "target": "Diabetes_binary",
+      "positive": 1,
+      "drop": [
+        "Income",
+        "Education"
+      ]
+    },
+    {
+      "key": "heart",
+      "disease": "heart",
+      "loader": "ucimlrepo",
+      "uci_id": 45,
+      "target": "num",
+      "positive": "greater_than_0"
+    },
+    {
+      "key": "kidney",
+      "disease": "kidney",
+      "loader": "ucimlrepo",
+      "uci_id": 336,
+      "target": "class",
+      "positive": "ckd",
+      "clean": [
+        "strip_whitespace_and_tabs",
+        "question_mark_is_missing",
+        "lowercase_text"
+      ]
+    },
+    {
+      "key": "liver",
+      "disease": "liver",
+      "loader": "ucimlrepo",
+      "uci_id": 225,
+      "target": "Selector",
+      "positive": 1,
+      "map_target": {
+        "1": 1,
+        "2": 0
+      }
+    },
+    {
+      "key": "cancer_breast",
+      "disease": "cancer",
+      "loader": "ucimlrepo",
+      "uci_id": 17,
+      "target": "Diagnosis",
+      "positive": "M",
+      "use_features": [
+        "radius1",
+        "texture1",
+        "perimeter1",
+        "area1",
+        "smoothness1",
+        "compactness1",
+        "concavity1",
+        "concave_points1",
+        "symmetry1",
+        "fractal_dimension1"
+      ]
+    },
+    {
+      "key": "cancer_cervical",
+      "disease": "cancer",
+      "loader": "ucimlrepo",
+      "uci_id": 383,
+      "target": "Biopsy",
+      "positive": 1,
+      "optional": true
+    }
+  ]
+}
